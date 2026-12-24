@@ -1,0 +1,31 @@
+{
+  "distinct_record_bodies": 66,
+  "stored_captures": 4,
+  "stored_versions": 3,
+  "usgs": {
+    "appended": [],
+    "no_longer_present": [],
+    "raw_changed": true,
+    "revised": [
+      "us7000u88x"
+    ],
+    "semantic_change": true,
+    "unchanged": 50,
+    "versions": [
+      "43bc47a94ac46e40174b4c856d00bd32f32a9ce5c73a211f3ecb880187b91ec0",
+      "0fb8ad514399990000a4a558be4acf613c5071dea796b58b8a34e43ad42f93c8"
+    ]
+  },
+  "wikimedia": {
+    "appended": [],
+    "no_longer_present": [],
+    "raw_changed": false,
+    "revised": [],
+    "semantic_change": false,
+    "unchanged": 14,
+    "versions": [
+      "0874731a838151d436a0211df512394f1c90a8b4e3d42d6bc80a95bf7b298687",
+      "0874731a838151d436a0211df512394f1c90a8b4e3d42d6bc80a95bf7b298687"
+    ]
+  }
+}
