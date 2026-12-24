@@ -1,0 +1,138 @@
+{
+  "sources": [
+    {
+      "name": "usgs-earthquakes",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+      "records_path": "features",
+      "key": "id",
+      "fields": {
+        "id": "string",
+        "properties.time": "integer",
+        "properties.updated": "integer",
+        "geometry": "object"
+      },
+      "count_path": "metadata.count",
+      "min_rows": 0,
+      "freshness": {
+        "scope": "envelope",
+        "path": "metadata.generated",
+        "format": "unix_ms",
+        "max_age_seconds": 3600
+      }
+    },
+    {
+      "name": "wikipedia-all-access",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/{start}/{end}",
+      "records_path": "items",
+      "key": "timestamp",
+      "fields": {
+        "timestamp": "string",
+        "views": "integer"
+      },
+      "expected_rows": 14,
+      "window_days": 14,
+      "lag_days": 2,
+      "daily_coverage": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H"
+      },
+      "freshness": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H",
+        "max_age_seconds": 259200
+      },
+      "nonnegative_fields": [
+        "views"
+      ]
+    },
+    {
+      "name": "wikipedia-desktop",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/desktop/user/daily/{start}/{end}",
+      "records_path": "items",
+      "key": "timestamp",
+      "fields": {
+        "timestamp": "string",
+        "views": "integer"
+      },
+      "expected_rows": 14,
+      "window_days": 14,
+      "lag_days": 2,
+      "daily_coverage": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H"
+      },
+      "freshness": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H",
+        "max_age_seconds": 259200
+      },
+      "nonnegative_fields": [
+        "views"
+      ]
+    },
+    {
+      "name": "wikipedia-mobile-app",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-app/user/daily/{start}/{end}",
+      "records_path": "items",
+      "key": "timestamp",
+      "fields": {
+        "timestamp": "string",
+        "views": "integer"
+      },
+      "expected_rows": 14,
+      "window_days": 14,
+      "lag_days": 2,
+      "daily_coverage": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H"
+      },
+      "freshness": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H",
+        "max_age_seconds": 259200
+      },
+      "nonnegative_fields": [
+        "views"
+      ]
+    },
+    {
+      "name": "wikipedia-mobile-web",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-web/user/daily/{start}/{end}",
+      "records_path": "items",
+      "key": "timestamp",
+      "fields": {
+        "timestamp": "string",
+        "views": "integer"
+      },
+      "expected_rows": 14,
+      "window_days": 14,
+      "lag_days": 2,
+      "daily_coverage": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H"
+      },
+      "freshness": {
+        "path": "timestamp",
+        "format": "%Y%m%d%H",
+        "max_age_seconds": 259200
+      },
+      "nonnegative_fields": [
+        "views"
+      ]
+    }
+  ],
+  "reconciliation": [
+    {
+      "name": "Wikipedia access partitions",
+      "total": "wikipedia-all-access",
+      "components": [
+        "wikipedia-desktop",
+        "wikipedia-mobile-app",
+        "wikipedia-mobile-web"
+      ],
+      "field": "views",
+      "absolute_tolerance": 0
+    }
+  ],
+  "retain_runs": 120
+}

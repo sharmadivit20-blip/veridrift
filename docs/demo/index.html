@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Veridrift · Monitoring report</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#142a38;background:#f4f6f8}
+body{max-width:1100px;margin:0 auto;padding:40px 24px}header{border-bottom:1px solid #d5dce3;padding-bottom:24px}
+h1{font-size:2rem;letter-spacing:-.04em;margin:0}h2{font-size:1.2rem;margin:28px 0 14px}
+p{color:#42586a;max-width:75ch}.table{overflow-x:auto;border:1px solid #d5dce3;border-radius:8px;background:white}
+table{border-collapse:collapse;width:100%;text-align:left;min-width:700px}th,td{padding:14px;vertical-align:top;border-bottom:1px solid #e4e9ed}
+thead th{font-size:.8rem;color:#42586a;background:#f9fafb}tbody th{font-weight:600}
+span{font-weight:700}.pass{color:#176b46}.violation,.unavailable{color:#ae322b}.inconclusive{color:#855e16}
+details{cursor:pointer;background:white;border-radius:6px;padding:8px}pre{font:12px/1.5 ui-monospace,monospace;
+white-space:pre-wrap;overflow-wrap:anywhere;max-width:620px;max-height:420px;overflow:auto}
+a{color:#155b88}footer{margin-top:24px;color:#42586a;font-size:.9rem}
+</style></head><body><header><h1>Veridrift</h1><p>External dataset reliability · last captured <time>2026-12-24T03:12:04.639866+00:00</time></p></header>
+<main><h2>Source checks</h2><p>A pass means the configured checks passed, not that the source is error-free. Routine rolling-window changes are not automatically incidents.</p>
+<div class="table"><table><thead><tr><th>Source</th><th>Check status</th><th>Records</th><th>Version changes</th><th>Diagnostics</th></tr></thead><tbody><tr><th scope="row">usgs-earthquakes</th><td><span class="pass">pass</span></td><td>50</td><td>0 added · 0 revised · 0 absent · 50 unchanged</td><td><details><summary>Evidence</summary><pre>{
+  &quot;source&quot;: &quot;usgs-earthquakes&quot;,
+  &quot;url&quot;: &quot;https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson&quot;,
+  &quot;retrieved_at_utc&quot;: &quot;2026-12-24T03:12:04.639876+00:00&quot;,
+  &quot;contract&quot;: &quot;a1cdf6228d38a39a79da59e4dbc9d3101a4cd89358a1f8e56e6be91efbd98bac&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;checks&quot;: [],
+  &quot;previous_success_utc&quot;: &quot;2026-12-24T03:11:42.171024+00:00&quot;,
+  &quot;http_status&quot;: 200,
+  &quot;size_bytes&quot;: 35853,
+  &quot;sha256&quot;: &quot;7d43d2bd3f86b2ed05b1f4b7454b0dd69f47617fdc420b4e51f0b990f1c7afc2&quot;,
+  &quot;elapsed_ms&quot;: 4845.0,
+  &quot;etag&quot;: null,
+  &quot;last_modified&quot;: &quot;Thu, 24 Dec 2026 03:11:13 GMT&quot;,
+  &quot;record_count&quot;: 50,
+  &quot;latest_data_utc&quot;: &quot;2026-12-24T03:11:13+00:00&quot;,
+  &quot;changes&quot;: {
+    &quot;appended_count&quot;: 0,
+    &quot;removed_count&quot;: 0,
+    &quot;revised_count&quot;: 0,
+    &quot;unchanged_count&quot;: 50,
+    &quot;appended_sample&quot;: [],
+    &quot;removed_sample&quot;: [],
+    &quot;revised_sample&quot;: []
+  },
+  &quot;version&quot;: &quot;bf83a19ec19fef45960083e11a6f6f5f6f707fdbb96b2ae153a5f3faae925910&quot;
+}</pre></details></td></tr><tr><th scope="row">wikipedia-all-access</th><td><span class="pass">pass</span></td><td>14</td><td>0 added · 0 revised · 0 absent · 14 unchanged</td><td><details><summary>Evidence</summary><pre>{
+  &quot;source&quot;: &quot;wikipedia-all-access&quot;,
+  &quot;url&quot;: &quot;https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/2026120900/2026122200&quot;,
+  &quot;retrieved_at_utc&quot;: &quot;2026-12-24T03:12:10.500660+00:00&quot;,
+  &quot;contract&quot;: &quot;46b9795ebc6f4b67419df041e9aa27ef4b50a0bf6548b60d96494291aaf36e26&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;checks&quot;: [],
+  &quot;previous_success_utc&quot;: &quot;2026-12-24T03:11:46.976652+00:00&quot;,
+  &quot;http_status&quot;: 200,
+  &quot;size_bytes&quot;: 1817,
+  &quot;sha256&quot;: &quot;745514608bbc8c6eefdc558b95dce99cd8b11096933fc683685ade4af7cfd2f1&quot;,
+  &quot;elapsed_ms&quot;: 2895.7,
+  &quot;etag&quot;: &quot;W/\&quot;20-da39a3ee5e6b4b0d3255bfef95601890afd80709\&quot;&quot;,
+  &quot;last_modified&quot;: null,
+  &quot;record_count&quot;: 14,
+  &quot;latest_data_utc&quot;: &quot;2026-12-22T00:00:00+00:00&quot;,
+  &quot;changes&quot;: {
+    &quot;appended_count&quot;: 0,
+    &quot;removed_count&quot;: 0,
+    &quot;revised_count&quot;: 0,
+    &quot;unchanged_count&quot;: 14,
+    &quot;appended_sample&quot;: [],
+    &quot;removed_sample&quot;: [],
+    &quot;revised_sample&quot;: []
+  },
+  &quot;version&quot;: &quot;2791b969a16d10faf721421a7ba9f077c1eb2a0fec63db541289322d6431d996&quot;
+}</pre></details></td></tr><tr><th scope="row">wikipedia-desktop</th><td><span class="pass">pass</span></td><td>14</td><td>0 added · 0 revised · 0 absent · 14 unchanged</td><td><details><summary>Evidence</summary><pre>{
+  &quot;source&quot;: &quot;wikipedia-desktop&quot;,
+  &quot;url&quot;: &quot;https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/desktop/user/daily/2026120900/2026122200&quot;,
+  &quot;retrieved_at_utc&quot;: &quot;2026-12-24T03:12:14.405711+00:00&quot;,
+  &quot;contract&quot;: &quot;168101c9ec0eda2ad3a10c64f90d5b8ec7199c34e2b193f2702339459917db74&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;checks&quot;: [],
+  &quot;previous_success_utc&quot;: &quot;2026-12-24T03:11:51.369470+00:00&quot;,
+  &quot;http_status&quot;: 200,
+  &quot;size_bytes&quot;: 1761,
+  &quot;sha256&quot;: &quot;a5507eba6ba36fe8af9d2e27da93250f3bbb53a001157dc56af733bda49dd83b&quot;,
+  &quot;elapsed_ms&quot;: 2185.8,
+  &quot;etag&quot;: &quot;W/\&quot;20-da39a3ee5e6b4b0d3255bfef95601890afd80709\&quot;&quot;,
+  &quot;last_modified&quot;: null,
+  &quot;record_count&quot;: 14,
+  &quot;latest_data_utc&quot;: &quot;2026-12-22T00:00:00+00:00&quot;,
+  &quot;changes&quot;: {
+    &quot;appended_count&quot;: 0,
+    &quot;removed_count&quot;: 0,
+    &quot;revised_count&quot;: 0,
+    &quot;unchanged_count&quot;: 14,
+    &quot;appended_sample&quot;: [],
+    &quot;removed_sample&quot;: [],
+    &quot;revised_sample&quot;: []
+  },
+  &quot;version&quot;: &quot;3bdb37403c7ec53a0253d7006d235f094d367f626d590738c37f86f030edfdb0&quot;
+}</pre></details></td></tr><tr><th scope="row">wikipedia-mobile-app</th><td><span class="pass">pass</span></td><td>14</td><td>0 added · 0 revised · 0 absent · 14 unchanged</td><td><details><summary>Evidence</summary><pre>{
+  &quot;source&quot;: &quot;wikipedia-mobile-app&quot;,
+  &quot;url&quot;: &quot;https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-app/user/daily/2026120900/2026122200&quot;,
+  &quot;retrieved_at_utc&quot;: &quot;2026-12-24T03:12:17.597718+00:00&quot;,
+  &quot;contract&quot;: &quot;ed48feb42abde0794f0e1a14d96c9823cf0a56b708781edb88554bfe9dde73e6&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;checks&quot;: [],
+  &quot;previous_success_utc&quot;: &quot;2026-12-24T03:11:54.713633+00:00&quot;,
+  &quot;http_status&quot;: 200,
+  &quot;size_bytes&quot;: 1789,
+  &quot;sha256&quot;: &quot;bcb8257c2e2a0fa3b04195ad3ae731202b95c501ace6e4b0d179f4b0ea1e76cc&quot;,
+  &quot;elapsed_ms&quot;: 2218.8,
+  &quot;etag&quot;: &quot;W/\&quot;20-da39a3ee5e6b4b0d3255bfef95601890afd80709\&quot;&quot;,
+  &quot;last_modified&quot;: null,
+  &quot;record_count&quot;: 14,
+  &quot;latest_data_utc&quot;: &quot;2026-12-22T00:00:00+00:00&quot;,
+  &quot;changes&quot;: {
+    &quot;appended_count&quot;: 0,
+    &quot;removed_count&quot;: 0,
+    &quot;revised_count&quot;: 0,
+    &quot;unchanged_count&quot;: 14,
+    &quot;appended_sample&quot;: [],
+    &quot;removed_sample&quot;: [],
+    &quot;revised_sample&quot;: []
+  },
+  &quot;version&quot;: &quot;44df0f2f61b920891d4f98f83f8d2f47866f7dd171df867b4ce211ff03e6d9a3&quot;
+}</pre></details></td></tr><tr><th scope="row">wikipedia-mobile-web</th><td><span class="pass">pass</span></td><td>14</td><td>0 added · 0 revised · 0 absent · 14 unchanged</td><td><details><summary>Evidence</summary><pre>{
+  &quot;source&quot;: &quot;wikipedia-mobile-web&quot;,
+  &quot;url&quot;: &quot;https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-web/user/daily/2026120900/2026122200&quot;,
+  &quot;retrieved_at_utc&quot;: &quot;2026-12-24T03:12:20.823387+00:00&quot;,
+  &quot;contract&quot;: &quot;783e6a07ccecbcebb55464e480c1bc22dd3c1cf1019eb1f3200eaca5de645136&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;checks&quot;: [],
+  &quot;previous_success_utc&quot;: &quot;2026-12-24T03:12:00.128065+00:00&quot;,
+  &quot;http_status&quot;: 200,
+  &quot;size_bytes&quot;: 1817,
+  &quot;sha256&quot;: &quot;5692179de3767ff113706c6d8ecf2dfd7a1967f4cb38258b86f375e79138ec80&quot;,
+  &quot;elapsed_ms&quot;: 2667.2,
+  &quot;etag&quot;: &quot;W/\&quot;20-da39a3ee5e6b4b0d3255bfef95601890afd80709\&quot;&quot;,
+  &quot;last_modified&quot;: null,
+  &quot;record_count&quot;: 14,
+  &quot;latest_data_utc&quot;: &quot;2026-12-22T00:00:00+00:00&quot;,
+  &quot;changes&quot;: {
+    &quot;appended_count&quot;: 0,
+    &quot;removed_count&quot;: 0,
+    &quot;revised_count&quot;: 0,
+    &quot;unchanged_count&quot;: 14,
+    &quot;appended_sample&quot;: [],
+    &quot;removed_sample&quot;: [],
+    &quot;revised_sample&quot;: []
+  },
+  &quot;version&quot;: &quot;e3a2c823ac78ffff185b49d60b06131245b646203ee0eb53c0b5487daa1c0f54&quot;
+}</pre></details></td></tr></tbody></table></div>
+<h2>Reconciliation checks</h2><details><summary>Wikipedia access partitions · <span class="pass">pass</span></summary><pre>{
+  &quot;name&quot;: &quot;Wikipedia access partitions&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;matched_records&quot;: 14,
+  &quot;violations&quot;: 0,
+  &quot;evidence&quot;: []
+}</pre></details></main>
+<footer>Generated by Veridrift · <a href="https://github.com/sharmadivit20-blip/veridrift">Source and methodology</a></footer></body></html>

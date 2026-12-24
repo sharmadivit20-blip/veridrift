@@ -1,0 +1,149 @@
+{
+  "generated_at_utc": "2026-12-24T03:12:04.639866+00:00",
+  "sources": [
+    {
+      "source": "usgs-earthquakes",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+      "retrieved_at_utc": "2026-12-24T03:12:04.639876+00:00",
+      "contract": "a1cdf6228d38a39a79da59e4dbc9d3101a4cd89358a1f8e56e6be91efbd98bac",
+      "status": "pass",
+      "checks": [],
+      "previous_success_utc": "2026-12-24T03:11:42.171024+00:00",
+      "http_status": 200,
+      "size_bytes": 35853,
+      "sha256": "7d43d2bd3f86b2ed05b1f4b7454b0dd69f47617fdc420b4e51f0b990f1c7afc2",
+      "elapsed_ms": 4845.0,
+      "etag": null,
+      "last_modified": "Thu, 24 Dec 2026 03:11:13 GMT",
+      "record_count": 50,
+      "latest_data_utc": "2026-12-24T03:11:13+00:00",
+      "changes": {
+        "appended_count": 0,
+        "removed_count": 0,
+        "revised_count": 0,
+        "unchanged_count": 50,
+        "appended_sample": [],
+        "removed_sample": [],
+        "revised_sample": []
+      },
+      "version": "bf83a19ec19fef45960083e11a6f6f5f6f707fdbb96b2ae153a5f3faae925910"
+    },
+    {
+      "source": "wikipedia-all-access",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/2026120900/2026122200",
+      "retrieved_at_utc": "2026-12-24T03:12:10.500660+00:00",
+      "contract": "46b9795ebc6f4b67419df041e9aa27ef4b50a0bf6548b60d96494291aaf36e26",
+      "status": "pass",
+      "checks": [],
+      "previous_success_utc": "2026-12-24T03:11:46.976652+00:00",
+      "http_status": 200,
+      "size_bytes": 1817,
+      "sha256": "745514608bbc8c6eefdc558b95dce99cd8b11096933fc683685ade4af7cfd2f1",
+      "elapsed_ms": 2895.7,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "last_modified": null,
+      "record_count": 14,
+      "latest_data_utc": "2026-12-22T00:00:00+00:00",
+      "changes": {
+        "appended_count": 0,
+        "removed_count": 0,
+        "revised_count": 0,
+        "unchanged_count": 14,
+        "appended_sample": [],
+        "removed_sample": [],
+        "revised_sample": []
+      },
+      "version": "2791b969a16d10faf721421a7ba9f077c1eb2a0fec63db541289322d6431d996"
+    },
+    {
+      "source": "wikipedia-desktop",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/desktop/user/daily/2026120900/2026122200",
+      "retrieved_at_utc": "2026-12-24T03:12:14.405711+00:00",
+      "contract": "168101c9ec0eda2ad3a10c64f90d5b8ec7199c34e2b193f2702339459917db74",
+      "status": "pass",
+      "checks": [],
+      "previous_success_utc": "2026-12-24T03:11:51.369470+00:00",
+      "http_status": 200,
+      "size_bytes": 1761,
+      "sha256": "a5507eba6ba36fe8af9d2e27da93250f3bbb53a001157dc56af733bda49dd83b",
+      "elapsed_ms": 2185.8,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "last_modified": null,
+      "record_count": 14,
+      "latest_data_utc": "2026-12-22T00:00:00+00:00",
+      "changes": {
+        "appended_count": 0,
+        "removed_count": 0,
+        "revised_count": 0,
+        "unchanged_count": 14,
+        "appended_sample": [],
+        "removed_sample": [],
+        "revised_sample": []
+      },
+      "version": "3bdb37403c7ec53a0253d7006d235f094d367f626d590738c37f86f030edfdb0"
+    },
+    {
+      "source": "wikipedia-mobile-app",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-app/user/daily/2026120900/2026122200",
+      "retrieved_at_utc": "2026-12-24T03:12:17.597718+00:00",
+      "contract": "ed48feb42abde0794f0e1a14d96c9823cf0a56b708781edb88554bfe9dde73e6",
+      "status": "pass",
+      "checks": [],
+      "previous_success_utc": "2026-12-24T03:11:54.713633+00:00",
+      "http_status": 200,
+      "size_bytes": 1789,
+      "sha256": "bcb8257c2e2a0fa3b04195ad3ae731202b95c501ace6e4b0d179f4b0ea1e76cc",
+      "elapsed_ms": 2218.8,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "last_modified": null,
+      "record_count": 14,
+      "latest_data_utc": "2026-12-22T00:00:00+00:00",
+      "changes": {
+        "appended_count": 0,
+        "removed_count": 0,
+        "revised_count": 0,
+        "unchanged_count": 14,
+        "appended_sample": [],
+        "removed_sample": [],
+        "revised_sample": []
+      },
+      "version": "44df0f2f61b920891d4f98f83f8d2f47866f7dd171df867b4ce211ff03e6d9a3"
+    },
+    {
+      "source": "wikipedia-mobile-web",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-web/user/daily/2026120900/2026122200",
+      "retrieved_at_utc": "2026-12-24T03:12:20.823387+00:00",
+      "contract": "783e6a07ccecbcebb55464e480c1bc22dd3c1cf1019eb1f3200eaca5de645136",
+      "status": "pass",
+      "checks": [],
+      "previous_success_utc": "2026-12-24T03:12:00.128065+00:00",
+      "http_status": 200,
+      "size_bytes": 1817,
+      "sha256": "5692179de3767ff113706c6d8ecf2dfd7a1967f4cb38258b86f375e79138ec80",
+      "elapsed_ms": 2667.2,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "last_modified": null,
+      "record_count": 14,
+      "latest_data_utc": "2026-12-22T00:00:00+00:00",
+      "changes": {
+        "appended_count": 0,
+        "removed_count": 0,
+        "revised_count": 0,
+        "unchanged_count": 14,
+        "appended_sample": [],
+        "removed_sample": [],
+        "revised_sample": []
+      },
+      "version": "e3a2c823ac78ffff185b49d60b06131245b646203ee0eb53c0b5487daa1c0f54"
+    }
+  ],
+  "reconciliation": [
+    {
+      "name": "Wikipedia access partitions",
+      "status": "pass",
+      "matched_records": 14,
+      "violations": 0,
+      "evidence": []
+    }
+  ]
+}
