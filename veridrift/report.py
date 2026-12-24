@@ -7,39 +7,58 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
-def html_report(result):
+def evidence_details(item, label="Evidence"):
+    return f'<details><summary>{esc(label)}</summary><pre>{esc(json.dumps(item, indent=2, ensure_ascii=False))}</pre></details>'
+
+
+def html_report(result, json_href="latest.json"):
     rows = []
     for item in result["sources"]:
         detail = item.get("changes")
-        change = "First trusted snapshot or unavailable" if detail is None else (
+        change = ("No new trusted snapshot" if item["status"] != "pass" else "First trusted snapshot") if detail is None else (
             f'{detail["appended_count"]} added · {detail["revised_count"]} revised · '
             f'{detail["removed_count"]} absent · {detail["unchanged_count"]} unchanged')
-        evidence = esc(json.dumps(item, indent=2, ensure_ascii=False))
+        adaptive = item.get("adaptive", {})
+        state = adaptive.get("status", "not configured")
+        if "score" in adaptive:
+            signal = (f'<span class="{esc(state)}">{esc(state)}</span>'
+                      f'<br><small>{adaptive["score"]:.2f} / {adaptive["threshold"]:.2f} · {esc(adaptive["observation_date"])}</small>')
+        else:
+            signal = f'<span class="{esc(state)}">{esc(state)}</span>'
         rows.append(f'<tr><th scope="row">{esc(item["source"])}</th>'
                     f'<td><span class="{esc(item["status"])}">{esc(item["status"])}</span></td>'
                     f'<td>{esc(item.get("record_count", "—"))}</td><td>{esc(change)}</td>'
-                    f'<td><details><summary>Evidence</summary><pre>{evidence}</pre></details></td></tr>')
+                    f'<td>{signal}</td><td>{evidence_details(item)}</td></tr>')
     reconciliation = []
     for item in result["reconciliation"]:
-        reconciliation.append(f'<details><summary>{esc(item["name"])} · '
-                              f'<span class="{esc(item["status"])}">{esc(item["status"])}</span></summary>'
-                              f'<pre>{esc(json.dumps(item, indent=2, ensure_ascii=False))}</pre></details>')
+        diagnosis = item.get("diagnosis", {})
+        description = esc(diagnosis.get("interpretation", ""))
+        reconciliation.append(f'<section class="relation"><div class="relation-title">{esc(item["name"])} · '
+                              f'<span class="{esc(item["status"])}">{esc(item["status"])}</span></div>'
+                              f'<p>{description}</p>{evidence_details(item, "Matched-key evidence")}</section>')
+    states = [item["status"] for item in result["sources"]]
+    suspicion = sum(item.get("adaptive", {}).get("status") == "suspicious" for item in result["sources"])
+    violations = sum(state != "pass" for state in states) + sum(item["status"] == "violation" for item in result["reconciliation"])
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Veridrift · Monitoring report</title>
 <style>
 :root{{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#142a38;background:#f4f6f8}}
-body{{max-width:1100px;margin:0 auto;padding:40px 24px}}header{{border-bottom:1px solid #d5dce3;padding-bottom:24px}}
+body{{max-width:1160px;margin:0 auto;padding:40px 24px}}header{{border-bottom:1px solid #d5dce3;padding-bottom:24px}}
 h1{{font-size:2rem;letter-spacing:-.04em;margin:0}}h2{{font-size:1.2rem;margin:28px 0 14px}}
-p{{color:#42586a;max-width:75ch}}.table{{overflow-x:auto;border:1px solid #d5dce3;border-radius:8px;background:white}}
-table{{border-collapse:collapse;width:100%;text-align:left;min-width:700px}}th,td{{padding:14px;vertical-align:top;border-bottom:1px solid #e4e9ed}}
+p{{color:#42586a;max-width:85ch}}.stats{{display:flex;gap:28px;flex-wrap:wrap;padding-top:12px}}
+.stat{{color:#42586a;font-size:.9rem}}.stat strong{{display:block;font-size:1.6rem;color:#142a38}}
+.table{{overflow-x:auto;border:1px solid #d5dce3;border-radius:8px;background:white}}
+table{{border-collapse:collapse;width:100%;text-align:left;min-width:880px}}th,td{{padding:14px;vertical-align:top;border-bottom:1px solid #e4e9ed}}
 thead th{{font-size:.8rem;color:#42586a;background:#f9fafb}}tbody th{{font-weight:600}}
-span{{font-weight:700}}.pass{{color:#176b46}}.violation,.unavailable{{color:#ae322b}}.inconclusive{{color:#855e16}}
+span{{font-weight:700}}.pass,.clear{{color:#176b46}}.violation,.unavailable{{color:#ae322b}}.inconclusive,.suspicious{{color:#855e16}}
 details{{cursor:pointer;background:white;border-radius:6px;padding:8px}}pre{{font:12px/1.5 ui-monospace,monospace;
 white-space:pre-wrap;overflow-wrap:anywhere;max-width:620px;max-height:420px;overflow:auto}}
-a{{color:#155b88}}footer{{margin-top:24px;color:#42586a;font-size:.9rem}}
-</style></head><body><header><h1>Veridrift</h1><p>External dataset reliability · last captured <time>{esc(result["generated_at_utc"])}</time></p></header>
-<main><h2>Source checks</h2><p>A pass means the configured checks passed, not that the source is error-free. Routine rolling-window changes are not automatically incidents.</p>
-<div class="table"><table><thead><tr><th>Source</th><th>Check status</th><th>Records</th><th>Version changes</th><th>Diagnostics</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+.relation{{background:white;border:1px solid #d5dce3;border-radius:8px;padding:14px 18px;margin-bottom:12px}}
+.relation-title{{font-weight:600}}.relation p{{margin:8px 0}}a{{color:#155b88}}footer{{margin-top:24px;color:#42586a;font-size:.9rem}}
+</style></head><body><header><h1>Veridrift</h1><p>External dataset reliability · last captured <time>{esc(result["generated_at_utc"])}</time></p>
+<div class="stats"><div class="stat"><strong>{len(states)}</strong>Sources checked</div><div class="stat"><strong>{violations}</strong>Failed contract / identity checks</div><div class="stat"><strong>{suspicion}</strong>Statistical signals</div></div></header>
+<main><h2>Source checks</h2><p>Contract violations and statistical suspicions are separate. A pass means the configured contract passed, not that the source is error-free. Scores compare the latest daily observation with preceding matching weekdays; a signal is not proof of an upstream incident.</p>
+<div class="table"><table><thead><tr><th>Source</th><th>Contract</th><th>Records</th><th>Version changes</th><th>Adaptive score / cutoff</th><th>Diagnostics</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <h2>Reconciliation checks</h2>{''.join(reconciliation) or '<p>No configured relationships.</p>'}</main>
-<footer>Generated by Veridrift · <a href="https://github.com/sharmadivit20-blip/veridrift">Source and methodology</a></footer></body></html>"""
+<footer>Generated by Veridrift · <a href="https://github.com/sharmadivit20-blip/veridrift">Source and methodology</a> · <a href="{esc(json_href)}">Machine-readable report</a></footer></body></html>"""

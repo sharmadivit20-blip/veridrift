@@ -1,0 +1,79 @@
+{
+  "workload": "8 versions; change 1% of records per transition; keep last four",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "measurements": [
+    {
+      "records_per_snapshot": 100,
+      "snapshots": 8,
+      "revision_fraction": 0.01,
+      "median_ingest_ms": 1.436,
+      "median_diff_ms": 0.918,
+      "reconstruct_ms": 0.695,
+      "prune_ms": 2.829,
+      "database_bytes_before_prune": 266240,
+      "database_bytes_after_prune": 266240,
+      "rows_before": {
+        "versions": 8,
+        "members": 800,
+        "record_bodies": 107,
+        "runs": 8
+      },
+      "rows_after": {
+        "versions": 4,
+        "members": 400,
+        "record_bodies": 103,
+        "runs": 4
+      },
+      "reconstruction_verified": true
+    },
+    {
+      "records_per_snapshot": 1000,
+      "snapshots": 8,
+      "revision_fraction": 0.01,
+      "median_ingest_ms": 13.362,
+      "median_diff_ms": 6.618,
+      "reconstruct_ms": 4.024,
+      "prune_ms": 75.288,
+      "database_bytes_before_prune": 2256896,
+      "database_bytes_after_prune": 2256896,
+      "rows_before": {
+        "versions": 8,
+        "members": 8000,
+        "record_bodies": 1070,
+        "runs": 8
+      },
+      "rows_after": {
+        "versions": 4,
+        "members": 4000,
+        "record_bodies": 1030,
+        "runs": 4
+      },
+      "reconstruction_verified": true
+    },
+    {
+      "records_per_snapshot": 10000,
+      "snapshots": 8,
+      "revision_fraction": 0.01,
+      "median_ingest_ms": 118.176,
+      "median_diff_ms": 70.702,
+      "reconstruct_ms": 27.905,
+      "prune_ms": 8193.884,
+      "database_bytes_before_prune": 22396928,
+      "database_bytes_after_prune": 22396928,
+      "rows_before": {
+        "versions": 8,
+        "members": 80000,
+        "record_bodies": 10700,
+        "runs": 8
+      },
+      "rows_after": {
+        "versions": 4,
+        "members": 40000,
+        "record_bodies": 10300,
+        "runs": 4
+      },
+      "reconstruction_verified": true
+    }
+  ]
+}

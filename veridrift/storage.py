@@ -79,13 +79,14 @@ class Store:
         return evidence
 
     def prune(self, retain=120):
-        """Keep the newest N runs per source, then garbage-collect unreferenced versions."""
+        """Keep recent runs and one last passing run per source, then collect unused versions."""
         if retain < 2:
             raise ValueError("retain at least two runs")
         with self.db:
             self.db.execute(
                 "DELETE FROM runs WHERE id IN (SELECT id FROM "
-                "(SELECT id,row_number() OVER(PARTITION BY source ORDER BY id DESC) rank FROM runs) WHERE rank>?)",
+                "(SELECT id,row_number() OVER(PARTITION BY source ORDER BY id DESC) rank FROM runs) WHERE rank>?) "
+                "AND id NOT IN (SELECT max(id) FROM runs WHERE status='pass' GROUP BY source)",
                 (retain,))
             self.db.execute("DELETE FROM members WHERE NOT EXISTS "
                             "(SELECT 1 FROM runs WHERE runs.source=members.source AND runs.version=members.version)")
@@ -95,6 +96,15 @@ class Store:
                             "(SELECT 1 FROM members WHERE members.record=record_bodies.digest)")
 
 
+def _preview(row, field):
+    if field not in row:
+        return {"present": False}
+    value = row[field]
+    if len(canonical(value)) > 300:
+        return {"present": True, "sha256": hash_json(value), "truncated": True}
+    return {"present": True, "value": value}
+
+
 def changes(before, after):
     previous, current = set(before), set(after)
     revised = [key for key in sorted(previous & current) if hash_json(before[key]) != hash_json(after[key])]
@@ -102,7 +112,9 @@ def changes(before, after):
     for key in revised[:5]:
         fields = sorted(field for field in before[key].keys() | after[key].keys()
                         if field not in before[key] or field not in after[key] or canonical(before[key][field]) != canonical(after[key][field]))
-        examples.append({"key": json.loads(key), "fields": fields})
+        examples.append({"key": json.loads(key), "fields": fields[:10], "field_count": len(fields),
+                         "values": [{"field": field, "before": _preview(before[key], field),
+                                     "after": _preview(after[key], field)} for field in fields[:10]]})
     return {"appended_count": len(current - previous), "removed_count": len(previous - current),
             "revised_count": len(revised), "unchanged_count": len(previous & current) - len(revised),
             "appended_sample": [json.loads(k) for k in sorted(current - previous)[:5]],

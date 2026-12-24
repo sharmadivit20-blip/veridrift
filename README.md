@@ -1,53 +1,50 @@
 # Veridrift
 
-Veridrift is an early-stage open-source project investigating reliability monitoring for evolving external datasets. Its focus is on reconstructing what changed, separating routine revisions from suspicious changes, and producing evidence a data consumer can inspect.
+Veridrift monitors evolving external datasets. It records what changed between successive snapshots, checks declared reliability contracts, and combines statistical evidence with relationships between related feeds. It reports suspicious changes without pretending to know whether the underlying world or the data pipeline changed.
 
-**Status:** early working monitoring CLI and feasibility research, not a production service. The project has no generative AI runtime or paid API dependencies.
+[Live monitoring report](https://sharmadivit20-blip.github.io/veridrift/) · [Workflow history](https://github.com/sharmadivit20-blip/veridrift/actions/workflows/monitor-public.yml) · [Technical report](docs/technical-report.md)
 
-[View the live monitoring demonstration](https://sharmadivit20-blip.github.io/veridrift/) · [Monitoring workflow runs](https://github.com/sharmadivit20-blip/veridrift/actions/workflows/monitor-public.yml)
+**Version 0.2.0** is a single-operator research and monitoring tool, not a managed enterprise service. The public demo polls five live feeds daily: four Wikimedia pageview series and the USGS earthquake feed. It uses Python's standard library and SQLite, without AI APIs, paid services or third-party runtime dependencies.
 
-The public demonstration checks five live feeds daily and publishes an evidence report. The schedule is best-effort; the report displays its last execution timestamp.
+## Try it locally
 
-## Monitor live sources
-
-Requires Python 3.11+; no third-party runtime dependencies.
+Requires Python 3.11+.
 
 ```sh
+git clone https://github.com/sharmadivit20-blip/veridrift.git
+cd veridrift
 python -m veridrift --config examples/public-feeds.json
 ```
 
-Run again later against the same database. Open `reports/index.html` for the status report; `reports/latest.json` contains machine-readable evidence. The [monitoring guide](docs/monitoring.md) describes custom JSON/CSV feeds, checks, configuration and limitations.
+Open `reports/index.html` or inspect `reports/latest.json`. Run again against the same SQLite database to observe changes. Add `--strict` for an exit code of 1 when any check fails, is inconclusive or raises statistical suspicion. See the [monitoring guide](docs/monitoring.md) to configure additional JSON or CSV sources.
 
-## What works today
+## Reliability model
 
-- Monitors configurable JSON/CSV feeds, validates keys, schema, coverage and freshness, and cross-checks aligned aggregate partitions.
-- Fetches bounded HTTP responses from real public data sources with provenance and SHA-256 hashes.
-- Compares keyed records across snapshots, distinguishing appends, revisions and records no longer present.
-- Stores normalized JSON record versions in SQLite and reconstructs them.
-- Replays monthly US payroll vintages and compares seven revision detectors with a chronological split and seeded fault injection.
-- Examines a Wikimedia aggregate/partition consistency relationship and compares it against a robust seasonal statistical baseline.
+- Validate required fields, unique keys, counts, date coverage, freshness and declared aggregate identities.
+- Preserve semantic versions of keyed records, with response hashes, before/after revision evidence and recovery from temporary fetch failures.
+- Score the latest daily observation using median and median absolute deviation of the preceding eight matching weekdays.
+- Check independent evidence layers: an inconsistent aggregate is separate from a statistical surprise; an unreachable source is separate from both. No attribution is inferred from a score alone.
+- Publish JSON and a standalone HTML report; retain the last contract-passing snapshot across outages.
 
-See the [feasibility notes](docs/feasibility.md), [capture manifest](experiments/results/capture_manifest.json), [benchmark output](experiments/results/benchmark.json) and [snapshot test](experiments/results/snapshot_results.json). These are experiments, not evidence of production accuracy.
-
-## Run the experiments
-
-Requires Python 3.11 or newer; tested with Python 3.12. No third-party dependencies.
+## Reproduce the evaluation
 
 ```sh
 python -m unittest discover -s tests -v
-python -m experiments.collect --archive --history --live --label a
-# Capture again later to observe actual changes.
-python -m experiments.collect --live --label b
-python -m experiments.prototype
-python -m experiments.version_store
+python -m experiments.holdout
+python -m experiments.storage_benchmark
 ```
 
-The scripts write local data and replay results to `experiments/cache/` (ignored by Git). Committed results describe the original captures. The upstream archive can change and live responses will change; exact bitwise reproduction requires the originally captured input bytes, which are not redistributed here. Verify archive hashes against the reference manifest before comparing runs.
+The committed [Wikimedia dataset](experiments/data/wikimedia_daily_2025_2026.csv) contains 699 days of four daily series. The threshold is calibrated on 309 days in 2025 and evaluated on 334 later days and 5,010 controlled variants. The offline benchmark reproduces the committed [results](experiments/results/holdout.json), except measured runtime. The archive is retrospective, not a collection of contemporaneous failures. The [technical report](docs/technical-report.md) includes baseline comparisons, genuine documented incident context, and limitations.
 
-## Next development priorities
+Earlier [feasibility research](docs/feasibility.md) includes US payroll vintage replay, an initial Wikimedia experiment and snapshot versioning. To recollect the inputs, run `python -m experiments.collect --archive --history --live --label a`, capture again later with `--live --label b`, then run `python -m experiments.prototype` and `python -m experiments.version_store`. Original input hashes are in the capture manifest; live or retrospectively revised data may differ.
 
-Compare statistical detectors at a fixed alert budget, strengthen process recovery and measure storage growth. Improve autonomous monitoring recovery and validate real incidents independently before making production claims.
+## Project structure
 
-This project is in active exploration. Contributions to reproducible datasets, baseline comparisons, fault models and tests are welcome; open an issue before making major architectural changes.
+- `veridrift/`: polling, contracts, version storage, detection and reports.
+- `examples/`: live feed configuration.
+- `experiments/`: reproducible benchmarks, datasets and recorded results.
+- `tests/`: offline tests, including exact holdout metric reproduction.
+- `docs/`: methodology, operator guide and a fixed captured demo.
+- `.github/workflows/`: offline CI and scheduled monitoring.
 
-Code is licensed under Apache-2.0. Source data retains its own terms; this repository does not license third-party data.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change. Code is Apache-2.0 licensed. The included daily counts are derived from Wikimedia's [CC0 API data](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html); other sources retain their own terms.

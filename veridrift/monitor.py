@@ -9,11 +9,12 @@ from urllib.request import Request, urlopen
 
 from .contracts import reconcile, url_for, validate
 from .storage import changes, hash_bytes, hash_json
+from .detection import diagnose_group, evaluate_daily
 
-AGENT = "Veridrift/0.1 (https://github.com/sharmadivit20-blip/veridrift)"
+AGENT = "Veridrift/0.2 (https://github.com/sharmadivit20-blip/veridrift)"
 
 
-def fetch(url, max_bytes):
+def fetch_once(url, max_bytes):
     if urlsplit(url).scheme not in ("http", "https"):
         raise ValueError("only HTTP(S) sources are supported")
     request = Request(url, headers={"User-Agent": AGENT, "Accept": "application/json,text/csv,*/*"})
@@ -26,6 +27,24 @@ def fetch(url, max_bytes):
                     "elapsed_ms": round((time.monotonic() - started) * 1000, 1),
                     "etag": response.headers.get("ETag"), "last_modified": response.headers.get("Last-Modified")}
         return body, metadata
+
+
+def fetch(url, max_bytes, *, attempt=fetch_once, sleep=time.sleep):
+    """Retry transient transport errors at most twice; never retry invalid content."""
+    for index in range(3):
+        try:
+            body, metadata = attempt(url, max_bytes)
+            return body, {**metadata, "attempts": index + 1}
+        except (URLError, OSError) as exc:
+            if isinstance(exc, HTTPError):
+                retryable = exc.code in (408, 429) or 500 <= exc.code < 600
+                exc.close()
+            else:
+                retryable = True
+            if not retryable or index == 2:
+                exc.attempts = index + 1
+                raise
+            sleep(0.5 * (2 ** index))
 
 
 def run(config, store, *, fetcher=fetch, now=None, pause=0):
@@ -56,6 +75,7 @@ def run(config, store, *, fetcher=fetch, now=None, pause=0):
             evidence.update(metadata)
         except (HTTPError, URLError, OSError, ValueError) as exc:
             evidence["status"] = "unavailable"
+            evidence["attempts"] = getattr(exc, "attempts", 1)
             evidence["checks"].append({"rule": "fetch", "detail": str(exc)})
             if isinstance(exc, HTTPError):
                 evidence["http_status"] = exc.code
@@ -77,9 +97,23 @@ def run(config, store, *, fetcher=fetch, now=None, pause=0):
             except (ValueError, KeyError, OverflowError, TypeError, OSError) as exc:
                 evidence["status"] = "violation"
                 evidence["checks"].append({"rule": "parse_or_identity", "detail": str(exc)})
+        if source.get("adaptive"):
+            if evidence["status"] != "pass":
+                evidence["adaptive"] = {"status": "inconclusive", "reason": "source contract did not pass"}
+            else:
+                try:
+                    evidence["adaptive"] = evaluate_daily(source["adaptive"], records)
+                except (ValueError, KeyError, OverflowError, TypeError, OSError) as exc:
+                    evidence["adaptive"] = {"status": "inconclusive", "reason": str(exc)}
         outcomes.append(store.commit_run(evidence, records))
         if pause:
             time.sleep(pause)
-    reconciliation = [reconcile(rule, available) for rule in config.get("reconciliation", [])]
+    reconciliation = []
+    scores = {item["source"]: item.get("adaptive", {}) for item in outcomes}
+    for rule in config.get("reconciliation", []):
+        result = reconcile(rule, available)
+        if any(scores.get(name) for name in [rule["total"], *rule["components"]]):
+            result["diagnosis"] = diagnose_group(rule, result, scores)
+        reconciliation.append(result)
     store.prune(config.get("retain_runs", 120))
     return {"generated_at_utc": now.isoformat(), "sources": outcomes, "reconciliation": reconciliation}

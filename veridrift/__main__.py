@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+from urllib.parse import quote
 from pathlib import Path
 
 from .monitor import run
@@ -36,12 +38,15 @@ def main():
     finally:
         store.close()
     atomic_write(args.json, json.dumps(result, indent=2, ensure_ascii=False) + "\n")
-    atomic_write(args.html, html_report(result))
+    atomic_write(args.html, html_report(result, quote(os.path.relpath(args.json.resolve(), args.html.resolve().parent))))
     for outcome in result["sources"]:
-        print(f'{outcome["source"]}: {outcome["status"]}, records={outcome.get("record_count", "n/a")}')
+        print(f'{outcome["source"]}: {outcome["status"]}, records={outcome.get("record_count", "n/a")}, adaptive={outcome.get("adaptive", {}).get("status", "not configured")}')
     for outcome in result["reconciliation"]:
         print(f'{outcome["name"]}: {outcome["status"]}')
-    if args.strict and any(item["status"] != "pass" for item in result["sources"] + result["reconciliation"]):
+    if args.strict and (
+        any(item["status"] != "pass" for item in result["sources"] + result["reconciliation"])
+        or any(item.get("adaptive", {}).get("status", "clear") != "clear" for item in result["sources"])
+    ):
         raise SystemExit(1)
 
 

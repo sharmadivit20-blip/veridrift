@@ -1,0 +1,383 @@
+{
+  "calibration": {
+    "alerts": {
+      "previous_week": 14,
+      "rolling_mad": 14,
+      "weekday_mad": 14
+    },
+    "days": 309,
+    "end": "2025-12-31",
+    "nominal_alert_budget": 0.05,
+    "start": "2025-02-26"
+  },
+  "controlled_scenarios": {
+    "coherent_drop:1%": {
+      "alerted": {
+        "combined": 23,
+        "identity": 0,
+        "previous_week": 26,
+        "rolling_mad": 34,
+        "weekday_mad": 23
+      },
+      "n": 334,
+      "new_alerts": {
+        "combined": 6,
+        "identity": 0,
+        "previous_week": 3,
+        "rolling_mad": 8,
+        "weekday_mad": 6
+      },
+      "reference_clear": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 310,
+        "rolling_mad": 307,
+        "weekday_mad": 313
+      }
+    },
+    "coherent_drop:20%": {
+      "alerted": {
+        "combined": 308,
+        "identity": 0,
+        "previous_week": 334,
+        "rolling_mad": 322,
+        "weekday_mad": 308
+      },
+      "n": 334,
+      "new_alerts": {
+        "combined": 287,
+        "identity": 0,
+        "previous_week": 310,
+        "rolling_mad": 295,
+        "weekday_mad": 287
+      },
+      "reference_clear": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 310,
+        "rolling_mad": 307,
+        "weekday_mad": 313
+      }
+    },
+    "coherent_drop:5%": {
+      "alerted": {
+        "combined": 83,
+        "identity": 0,
+        "previous_week": 52,
+        "rolling_mad": 52,
+        "weekday_mad": 83
+      },
+      "n": 334,
+      "new_alerts": {
+        "combined": 66,
+        "identity": 0,
+        "previous_week": 31,
+        "rolling_mad": 31,
+        "weekday_mad": 66
+      },
+      "reference_clear": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 310,
+        "rolling_mad": 307,
+        "weekday_mad": 313
+      }
+    },
+    "partition_loss:1%": {
+      "alerted": {
+        "combined": 1002,
+        "identity": 1002,
+        "previous_week": 73,
+        "rolling_mad": 84,
+        "weekday_mad": 64
+      },
+      "n": 1002,
+      "new_alerts": {
+        "combined": 939,
+        "identity": 1002,
+        "previous_week": 3,
+        "rolling_mad": 4,
+        "weekday_mad": 5
+      },
+      "reference_clear": {
+        "combined": 939,
+        "identity": 1002,
+        "previous_week": 930,
+        "rolling_mad": 921,
+        "weekday_mad": 939
+      }
+    },
+    "partition_loss:20%": {
+      "alerted": {
+        "combined": 1002,
+        "identity": 1002,
+        "previous_week": 978,
+        "rolling_mad": 472,
+        "weekday_mad": 679
+      },
+      "n": 1002,
+      "new_alerts": {
+        "combined": 939,
+        "identity": 1002,
+        "previous_week": 912,
+        "rolling_mad": 396,
+        "weekday_mad": 617
+      },
+      "reference_clear": {
+        "combined": 939,
+        "identity": 1002,
+        "previous_week": 930,
+        "rolling_mad": 921,
+        "weekday_mad": 939
+      }
+    },
+    "partition_loss:5%": {
+      "alerted": {
+        "combined": 1002,
+        "identity": 1002,
+        "previous_week": 104,
+        "rolling_mad": 91,
+        "weekday_mad": 118
+      },
+      "n": 1002,
+      "new_alerts": {
+        "combined": 939,
+        "identity": 1002,
+        "previous_week": 36,
+        "rolling_mad": 15,
+        "weekday_mad": 59
+      },
+      "reference_clear": {
+        "combined": 939,
+        "identity": 1002,
+        "previous_week": 930,
+        "rolling_mad": 921,
+        "weekday_mad": 939
+      }
+    },
+    "total_spike:1%": {
+      "alerted": {
+        "combined": 334,
+        "identity": 334,
+        "previous_week": 24,
+        "rolling_mad": 26,
+        "weekday_mad": 20
+      },
+      "n": 334,
+      "new_alerts": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 0,
+        "rolling_mad": 1,
+        "weekday_mad": 0
+      },
+      "reference_clear": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 310,
+        "rolling_mad": 307,
+        "weekday_mad": 313
+      }
+    },
+    "total_spike:20%": {
+      "alerted": {
+        "combined": 334,
+        "identity": 334,
+        "previous_week": 311,
+        "rolling_mad": 293,
+        "weekday_mad": 210
+      },
+      "n": 334,
+      "new_alerts": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 287,
+        "rolling_mad": 268,
+        "weekday_mad": 189
+      },
+      "reference_clear": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 310,
+        "rolling_mad": 307,
+        "weekday_mad": 313
+      }
+    },
+    "total_spike:5%": {
+      "alerted": {
+        "combined": 334,
+        "identity": 334,
+        "previous_week": 25,
+        "rolling_mad": 34,
+        "weekday_mad": 29
+      },
+      "n": 334,
+      "new_alerts": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 1,
+        "rolling_mad": 11,
+        "weekday_mad": 11
+      },
+      "reference_clear": {
+        "combined": 313,
+        "identity": 334,
+        "previous_week": 310,
+        "rolling_mad": 307,
+        "weekday_mad": 313
+      }
+    }
+  },
+  "dataset_sha256": "c14c63f9b3645e8c5742c69fc6c1963ea6b09e439dd47665a12cda11519dbcdb",
+  "holdout": {
+    "days": 334,
+    "end": "2026-11-30",
+    "example_reference_alerts": [
+      {
+        "date": "2026-03-02",
+        "identity_mismatch": false,
+        "score": 7.108084335146714
+      },
+      {
+        "date": "2026-03-08",
+        "identity_mismatch": false,
+        "score": 8.31514846516761
+      },
+      {
+        "date": "2026-03-09",
+        "identity_mismatch": false,
+        "score": 10.884469199015356
+      },
+      {
+        "date": "2026-03-10",
+        "identity_mismatch": false,
+        "score": 6.802843563428951
+      },
+      {
+        "date": "2026-05-25",
+        "identity_mismatch": false,
+        "score": 6.92363445070696
+      }
+    ],
+    "start": "2026-01-01",
+    "unmodified_reference_alerts": {
+      "combined": 21,
+      "identity": 0,
+      "previous_week": 24,
+      "rolling_mad": 27,
+      "weekday_mad": 21
+    }
+  },
+  "inputs": {
+    "wiki_2025_all-access": {
+      "cache_file": "wiki_2025_all-access.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 1486.8,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T02:56:23.714046+00:00",
+      "sha256": "60ba211101d6b53faae728eabac1c76b19a2f25be2f77766864a42fce53426f6",
+      "size_bytes": 47096,
+      "source": "wiki_2025_all-access",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/2025010100/2025123100"
+    },
+    "wiki_2025_desktop": {
+      "cache_file": "wiki_2025_desktop.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 2949.3,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T02:56:26.702073+00:00",
+      "sha256": "19a4e91be85c734c2ddcb15808a55d35f8ed2ab951ddc6ef7bef68c82a4cbce0",
+      "size_bytes": 45636,
+      "source": "wiki_2025_desktop",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/desktop/user/daily/2025010100/2025123100"
+    },
+    "wiki_2025_mobile-app": {
+      "cache_file": "wiki_2025_mobile-app.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 1659.2,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T02:56:31.152405+00:00",
+      "sha256": "b350f62ce4452e916da7805eb7785d9f4259f12455aaf5ee29857b1745cc59f7",
+      "size_bytes": 46366,
+      "source": "wiki_2025_mobile-app",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-app/user/daily/2025010100/2025123100"
+    },
+    "wiki_2025_mobile-web": {
+      "cache_file": "wiki_2025_mobile-web.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 1640.0,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T02:56:34.314349+00:00",
+      "sha256": "c9544fa3dcf3586c6bfdb11cd71ae0f094c401904ed15be2605d9311fa68af44",
+      "size_bytes": 47096,
+      "source": "wiki_2025_mobile-web",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-web/user/daily/2025010100/2025123100"
+    },
+    "wiki_2026_all-access": {
+      "cache_file": "wiki_2026_all-access.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 3930.8,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T04:46:00.596971+00:00",
+      "sha256": "3650f956f986944e5a132dd61b3bc43e328e4e1a220661109945450f633820d4",
+      "size_bytes": 43097,
+      "source": "wiki_2026_all-access",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/2026010100/2026113000"
+    },
+    "wiki_2026_desktop": {
+      "cache_file": "wiki_2026_desktop.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 2322.7,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T04:46:05.528608+00:00",
+      "sha256": "384bcb7ba31dfb5b434afa1b4fdd2fda95c9432cabaec0a902fc655b1a46e549",
+      "size_bytes": 41762,
+      "source": "wiki_2026_desktop",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/desktop/user/daily/2026010100/2026113000"
+    },
+    "wiki_2026_mobile-app": {
+      "cache_file": "wiki_2026_mobile-app.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 2048.4,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T04:46:08.852632+00:00",
+      "sha256": "f11802a495bd559708f999fa679387840dbca89fb28238a76f432c0d9d3eee44",
+      "size_bytes": 42429,
+      "source": "wiki_2026_mobile-app",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-app/user/daily/2026010100/2026113000"
+    },
+    "wiki_2026_mobile-web": {
+      "cache_file": "wiki_2026_mobile-web.json",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 3790.0,
+      "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\"",
+      "http_status": 200,
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-24T04:46:11.901778+00:00",
+      "sha256": "1aceeb9e409dd065e153dae25e4da6d757c851e10cdb0a2d30c4d18561e1d049",
+      "size_bytes": 43097,
+      "source": "wiki_2026_mobile-web",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/mobile-web/user/daily/2026010100/2026113000"
+    }
+  },
+  "runtime_seconds": 2.208,
+  "thresholds": {
+    "previous_week": 0.13284288976251446,
+    "rolling_mad": 3.3710462305756397,
+    "weekday_mad": 6.464391678271397
+  }
+}

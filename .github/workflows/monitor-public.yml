@@ -1,5 +1,11 @@
 name: Monitor public feeds
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'veridrift/**'
+      - 'examples/public-feeds.json'
+      - '.github/workflows/monitor-public.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 14 * * *'
