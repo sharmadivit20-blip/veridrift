@@ -4,6 +4,10 @@ Veridrift is an early-stage open-source project investigating reliability monito
 
 **Status:** early working monitoring CLI and feasibility research, not a production service. The project has no generative AI runtime or paid API dependencies.
 
+[View the live monitoring demonstration](https://sharmadivit20-blip.github.io/veridrift/) · [Monitoring workflow runs](https://github.com/sharmadivit20-blip/veridrift/actions/workflows/monitor-public.yml)
+
+The public demonstration checks five live feeds daily and publishes an evidence report. The schedule is best-effort; the report displays its last execution timestamp.
+
 ## Monitor live sources
 
 Requires Python 3.11+; no third-party runtime dependencies.
@@ -42,7 +46,7 @@ The scripts write local data and replay results to `experiments/cache/` (ignored
 
 ## Next development priorities
 
-Compare statistical detectors at a fixed alert budget, strengthen process recovery and measure storage growth. Add autonomous monitoring for public feeds and validate real incidents independently before making production claims.
+Compare statistical detectors at a fixed alert budget, strengthen process recovery and measure storage growth. Improve autonomous monitoring recovery and validate real incidents independently before making production claims.
 
 This project is in active exploration. Contributions to reproducible datasets, baseline comparisons, fault models and tests are welcome; open an issue before making major architectural changes.
 

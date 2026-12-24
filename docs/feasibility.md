@@ -1,5 +1,7 @@
 # Feasibility report — 2026-12-23
 
+This records the initial feasibility experiments; the subsequent working CLI and deployment are described in [Monitoring CLI](monitoring.md).
+
 ## Problem and scope
 
 A downstream consumer may silently receive a changed external dataset: a delayed publication, retrospective revision, missing partition, schema change, or altered units. A legitimate change in the underlying world is not necessarily a data failure. The initial target users are analysts, research groups and smaller data engineering teams consuming versioned public or commercial feeds; user demand is a hypothesis, not validated adoption.
