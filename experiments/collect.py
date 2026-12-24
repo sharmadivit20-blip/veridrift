@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
 RESULTS = ROOT / "results"
-AGENT = "DataSentinel-feasibility/0.1 (https://github.com/sharmadivit20-blip)"
+AGENT = "Veridrift-feasibility/0.1 (https://github.com/sharmadivit20-blip)"
 EMPLOY_URL = (
     "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/"
     "real-time-data/data-files/xlsx/employMvMd.xlsx"

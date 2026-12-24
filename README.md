@@ -1,6 +1,6 @@
-# DataSentinel
+# Veridrift
 
-DataSentinel is an early-stage open-source project investigating reliability monitoring for evolving external datasets. Its focus is on reconstructing what changed, separating routine revisions from suspicious changes, and producing evidence a data consumer can inspect.
+Veridrift is an early-stage open-source project investigating reliability monitoring for evolving external datasets. Its focus is on reconstructing what changed, separating routine revisions from suspicious changes, and producing evidence a data consumer can inspect.
 
 **Status:** feasibility prototype, not a production monitoring service. The project has no generative AI runtime or paid API dependencies.
 

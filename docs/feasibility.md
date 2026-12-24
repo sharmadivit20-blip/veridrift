@@ -9,12 +9,12 @@ A downstream consumer may silently receive a changed external dataset: a delayed
 ## Existing systems
 
 - [Great Expectations](https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/schema/) validates data using expectations, check results and histories. Excellent for known requirements; snapshot provenance and external release semantics are our initial focus instead of recreating its rules engine.
-- [Soda](https://docs.soda.io/) supports checks, contracts, anomalies and orchestration. DataSentinel should complement rather than replicate its broad data-quality capabilities.
+- [Soda](https://docs.soda.io/) supports checks, contracts, anomalies and orchestration. Veridrift should complement rather than replicate its broad data-quality capabilities.
 - [Monte Carlo](https://docs.getmontecarlo.com/docs/pipeline-observability) automatically monitors table freshness, volume and schema in data pipelines; competing on enterprise platform breadth is unrealistic.
 - [OpenMetadata](https://docs.open-metadata.org/v2.1.x/how-to-guides/data-quality-observability/quality) has metadata, tests and observability; [Evidently](https://docs.evidentlyai.com/introduction) has drift and data evaluation. Neither absence of a feature nor superiority is implied by this narrow documentation review.
 - [AVH (Tu et al., KDD 2023)](https://arxiv.org/abs/2306.02421) directly addresses automated validation using history and stronger formal methods than this prototype. [Rabanser et al., NeurIPS 2019](https://proceedings.neurips.cc/paper/2019/hash/846c260d715e5b854ffad5f70a516c88-Abstract.html) benchmarks shift methods. Historical context, two-sample testing, robust statistics, content hashing and temporal storage are established ideas.
 
-Name collision: DataSentinel already appears on PyPI and GitHub. Working title only; check naming before package publication.
+Project name: Veridrift. Verify package availability before publication.
 
 ## Actual inputs
 
