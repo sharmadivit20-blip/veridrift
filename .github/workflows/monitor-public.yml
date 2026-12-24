@@ -1,0 +1,56 @@
+name: Monitor public feeds
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * *'
+concurrency:
+  group: public-monitor
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: monitor-state
+          path: state
+      - name: Poll selected public feeds
+        run: python3 -m veridrift --config examples/public-feeds.json --db state/monitor.sqlite --json public/status.json --html public/index.html
+      - name: Commit durable public-source state
+        working-directory: state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f monitor.sqlite
+          if ! git diff --cached --quiet; then
+            git commit -m "Record public monitoring cycle"
+            git push origin HEAD:monitor-state
+          fi
+      - name: Package public report
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+          retention-days: 1
+  deploy:
+    needs: monitor
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy read-only status page
+        id: deployment
+        uses: actions/deploy-pages@v4

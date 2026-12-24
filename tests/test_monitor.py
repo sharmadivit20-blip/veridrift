@@ -115,6 +115,11 @@ class MonitorTests(unittest.TestCase):
         self.assertNotIn("<script>", report)
         self.assertIn("&lt;script&gt;", report)
 
+    def test_public_projection_omits_unnecessary_fields(self):
+        source = {**SOURCE, "store_fields": ["id", "value"]}
+        result = self.cycle(payload({"id": "a", "value": 1, "extra": "not retained"}), source)
+        self.assertEqual(self.store.records("feed", result["version"])['"a"'], {"id": "a", "value": 1})
+
     def test_numeric_type_change_is_semantic(self):
         a = {'"a"': {"x": 1}}
         b = {'"a"': {"x": 1.0}}

@@ -182,6 +182,25 @@ def validate(source, body, now):
                                     "max_age_seconds": freshness["max_age_seconds"]})
         else:
             issue("freshness", {"reason": "no timestamps"})
+    projection = source.get("store_fields")
+    if projection is not None:
+        if source["key"] not in projection:
+            raise ValueError("store_fields must contain the primary key")
+        projected = {}
+        for key, row in records.items():
+            kept = {}
+            for path in projection:
+                parts = path.split(".")
+                destination = kept
+                for part in parts[:-1]:
+                    destination = destination.setdefault(part, {})
+                    if not isinstance(destination, dict):
+                        raise ValueError("overlapping projection paths")
+                if parts[-1] in destination:
+                    raise ValueError("overlapping projection paths")
+                destination[parts[-1]] = lookup(row, path)
+            projected[key] = kept
+        records = projected
     return records, problems, latest.isoformat() if latest else None
 
 

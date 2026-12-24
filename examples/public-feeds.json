@@ -18,7 +18,14 @@
         "path": "metadata.generated",
         "format": "unix_ms",
         "max_age_seconds": 3600
-      }
+      },
+      "store_fields": [
+        "id",
+        "properties.time",
+        "properties.updated",
+        "properties.mag",
+        "geometry.coordinates"
+      ]
     },
     {
       "name": "wikipedia-all-access",
